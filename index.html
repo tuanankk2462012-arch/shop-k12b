@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Shop K12</title>
+
+<style>
+body {
+  margin:0;
+  font-family:Arial;
+  color:white;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+/* NỀN FULL FIX */
+body::before {
+  content:"";
+  position:fixed;
+  top:0;
+  left:0;
+  width:100vw;
+  height:100vh;
+  background:url("https://images.unsplash.com/photo-1522383225653-ed111181a951") no-repeat center center;
+  background-size:cover;
+  background-attachment:fixed;
+  z-index:-3;
+}
+
+.overlay {
+  position:fixed;
+  top:0;
+  left:0;
+  width:100vw;
+  height:100vh;
+  background:rgba(0,0,0,0.6);
+  backdrop-filter:blur(6px);
+  z-index:-2;
+}
+
+/* HOA RƠI */
+.sakura {
+  position: fixed;
+  top:-10px;
+  color:pink;
+  font-size:18px;
+  animation:fall linear infinite;
+}
+@keyframes fall {
+  to {
+    transform: translateY(110vh) translateX(60px) rotate(360deg);
+  }
+}
+
+/* CONTAINER */
+.container {
+  padding:20px;
+}
+
+/* GRID */
+.grid {
+  display:grid;
+  grid-template-columns: repeat(2,1fr);
+  gap:12px;
+}
+
+@media(max-width:600px){
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* CARD */
+.card {
+  background: rgba(255,255,255,0.08);
+  border-radius:15px;
+  overflow:hidden;
+  backdrop-filter: blur(10px);
+  box-shadow:0 10px 30px rgba(0,0,0,0.6);
+  transition:0.3s;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+/* ẢNH */
+.card img {
+  width:100%;
+  height:140px;
+  object-fit:cover;
+}
+
+/* TEXT */
+.card-content {
+  padding:10px;
+}
+
+.title {
+  font-size:14px;
+  margin:5px 0;
+}
+
+.price {
+  color:#00e6c3;
+  font-size:18px;
+  font-weight:bold;
+}
+
+/* BUTTON */
+.btn {
+  margin-top:8px;
+  padding:6px 12px;
+  border:none;
+  border-radius:8px;
+  background:#00e6c3;
+  color:black;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* POPUP QR */
+.popup {
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.8);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+}
+
+.popup-box {
+  background:#111;
+  padding:20px;
+  border-radius:15px;
+  text-align:center;
+}
+
+.popup img {
+  width:260px;
+  border-radius:10px;
+}
+
+.close {
+  margin-top:10px;
+  padding:6px 12px;
+  background:red;
+  border:none;
+  border-radius:8px;
+  color:white;
+}
+
+/* TITLE */
+h1 {
+  color:#ff9ecb;
+}
+
+/* LIÊN HỆ */
+.contact {
+  margin-top:30px;
+}
+
+.contact h2 {
+  margin-bottom:10px;
+  color:#ff9ecb;
+}
+
+.contact-btn {
+  display:inline-block;
+  margin:5px;
+  padding:10px 15px;
+  border-radius:10px;
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+.zalo { background:#0068ff; }
+.tele { background:#0088cc; }
+.mess { background:#0099ff; }
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="container">
+
+<h1>🌸 SHOP K12 🌸</h1>
+
+<div class="grid">
+
+<!-- CARD 1 -->
+<div class="card">
+  <img src="img1.png">
+  <div class="card-content">
+    <div class="title">PROXY 1 TUẦN</div>
+    <div class="price">30.000đ</div>
+    <button class="btn" onclick="showQR('PROXY 1 TUẦN')">Mua ngay</button>
+  </div>
+</div>
+
+<!-- CARD 2 -->
+<div class="card">
+  <img src="img2.png">
+  <div class="card-content">
+    <div class="title">PROXY 2 TUẦN</div>
+    <div class="price">50.000đ</div>
+    <button class="btn" onclick="showQR('PROXY 2 TUẦN')">Mua ngay</button>
+  </div>
+</div>
+
+<!-- CARD 3 -->
+<div class="card">
+  <img src="img3.png">
+  <div class="card-content">
+    <div class="title">PROXY 1 THÁNG</div>
+    <div class="price">70.000đ</div>
+    <button class="btn" onclick="showQR('PROXY 1 THÁNG')">Mua ngay</button>
+  </div>
+</div>
+
+<!-- CARD 4 -->
+<div class="card">
+  <img src="img4.png">
+  <div class="card-content">
+    <div class="title">PROXY VĨNH VIỄN</div>
+    <div class="price">250.000đ</div>
+    <button class="btn" onclick="showQR('PROXY 1 THÁNG')">Mua ngay</button>
+  </div>
+</div>
+
+<!-- CARD 5 -->
+<div class="card">
+  <img src="img5.png">
+  <div class="card-content">
+    <div class="title">FLU 1 DAY</div>
+    <div class="price">100.000đ</div>
+    <button class="btn" onclick="showQR('PROXY VĨNH VIỄN')">Mua ngay</button>
+  </div>
+</div>
+
+<!-- CARD 6 -->
+<div class="card">
+  <img src="img6.png">
+  <div class="card-content">
+    <div class="title">FLU 1 TUẦN</div>
+    <div class="price">250.000đ</div>
+    <button class="btn" onclick="showQR('PROXY VĨNH VIỄN')">Mua ngay</button>
+  </div>
+</div>
+
+<!-- CARD 7 -->
+<div class="card">
+  <img src="img7.png">
+  <div class="card-content">
+    <div class="title">FLU 1 THÁNG</div>
+    <div class="price">550.000đ</div>
+    <button class="btn" onclick="showQR('PROXY VĨNH VIỄN')">Mua ngay</button>
+  </div>
+</div>
+
+</div>
+
+<!-- LIÊN HỆ -->
+<div class="contact">
+  <h2>📞 Liên hệ</h2>
+  
+  <a href="https://zalo.me/0969618762" target="_blank" class="contact-btn zalo">Zalo</a>
+  
+  <a href="https://t.me/k12baroiloveyou" target="_blank" class="contact-btn tele">Telegram</a>
+  
+  <a href="https://m.me/12.tanh.one" target="_blank" class="contact-btn mess">Messenger</a>
+</div>
+
+</div>
+
+<!-- POPUP QR -->
+<div class="popup" id="popup">
+  <div class="popup-box">
+    <h3>Quét QR để thanh toán</h3>
+    <img src="qr.png">
+    <p id="sp"></p>
+    <button class="close" onclick="hideQR()">Đóng</button>
+  </div>
+</div>
+
+<script>
+
+/* HOA */
+setInterval(()=>{
+  let s=document.createElement("div");
+  s.className="sakura";
+  s.innerText="🌸";
+  s.style.left=Math.random()*100+"vw";
+  s.style.animationDuration=(Math.random()*4+6)+"s";
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),10000);
+},150);
+
+/* SHOW QR */
+function showQR(sp){
+  document.getElementById("popup").style.display="flex";
+  document.getElementById("sp").innerText="Nội dung: "+sp;
+}
+
+/* HIDE QR */
+function hideQR(){
+  document.getElementById("popup").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
